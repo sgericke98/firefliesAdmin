@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Key, ExternalLink, CheckCircle2, Loader2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { signout } from '../actions'
 
 export default function OnboardingPage() {
   const [isLoading, setIsLoading] = useState(false)
@@ -141,6 +142,11 @@ export default function OnboardingPage() {
         <p className="text-center text-sm text-muted-foreground mt-6">
           Your API key is stored securely and encrypted
         </p>
+        <form action={signout} className="text-center mt-4">
+          <button type="submit" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            Sign out and start over
+          </button>
+        </form>
       </div>
     </div>
   )
